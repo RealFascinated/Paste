@@ -27,7 +27,7 @@ ENV NEXT_TELEMETRY_DISABLED=1
 RUN bun run build
 
 # Compile the server to machine code ahead of time (AoT)
-RUN bun compile --aot-allow-code-from-disk --outfile=./server src/server.ts
+RUN bun compile --aot-allow-code-from-disk --packages=external --outfile=./server src/server.ts
 
 # Production image, copy all the files and run next
 FROM base AS production
