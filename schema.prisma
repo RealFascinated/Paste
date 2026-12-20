@@ -14,9 +14,6 @@ model Paste {
   // The size of the paste in bytes
   size Int
 
-  // The number of views for the paste
-  views Int @default(0)
-
   // When the paste will expire
   expiresAt DateTime?
 

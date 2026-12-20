@@ -2,7 +2,7 @@
 
 import { getRelativeTime } from "@/common/utils/date.util";
 import Tooltip from "@/components/tooltip";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 
 type PasteExpiryTimeProps = {
   /**
@@ -11,14 +11,17 @@ type PasteExpiryTimeProps = {
   expiresAt: Date;
 };
 
+const emptySubscribe = () => () => {};
+
 export function PasteExpiryTime({ expiresAt }: PasteExpiryTimeProps) {
-  const [time, setTime] = useState<string>("");
-  const [isClient, setIsClient] = useState(false);
+  const [time, setTime] = useState(() => getRelativeTime(expiresAt));
+  const isClient = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
 
   useEffect(() => {
-    setIsClient(true);
-    setTime(getRelativeTime(expiresAt));
-
     const difference = expiresAt.getTime() - new Date().getTime();
     // Don't update if the difference is more than 1 hour
     if (difference > 60 * 60 * 1000) {

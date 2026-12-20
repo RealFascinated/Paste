@@ -16,7 +16,7 @@ type PasteProps = {
 
 export async function generateMetadata(props: PasteProps): Promise<Metadata> {
   const queryId = (await props.params).id;
-  const paste = await getPaste(queryId, false);
+  const paste = await getPaste(queryId);
   if (paste == null) {
     return defaultMetadata();
   }
@@ -76,7 +76,7 @@ export async function generateMetadata(props: PasteProps): Promise<Metadata> {
 
 export default async function PastePage({ params }: PasteProps) {
   const queryId = (await params).id;
-  const paste = await getPaste(queryId, true);
+  const paste = await getPaste(queryId);
 
   return (
     <Suspense fallback={<LoadingState type="paste-view" />}>

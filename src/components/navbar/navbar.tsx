@@ -1,5 +1,5 @@
 import { Config } from "@/common/config";
-import { BarChart3, Code2, Sparkles } from "lucide-react";
+import { Code2, Sparkles } from "lucide-react";
 import Link from "next/link";
 
 export async function Navbar() {
@@ -23,16 +23,6 @@ export async function Navbar() {
             <Sparkles className="w-3 h-3" />
             <span>Paste & Share</span>
           </div>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <Link
-            href="/stats"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors"
-          >
-            <BarChart3 className="w-4 h-4" />
-            <span className="hidden sm:inline">Stats</span>
-          </Link>
         </div>
       </div>
     </div>

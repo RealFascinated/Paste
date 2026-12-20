@@ -1,7 +1,7 @@
 "use client";
 
 import { calculateLineNumberWidth } from "@/common/utils/line-number.util";
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 
 type CodeEditorProps = {
   content: string;
@@ -21,18 +21,18 @@ export function CodeEditor({
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const lineNumbersRef = useRef<HTMLDivElement>(null);
 
-  // Ensure scroll sync on mount and content changes
-  useEffect(() => {
-    handleScroll();
-  }, [content]);
-
   // Sync scroll between textarea and line numbers
-  const handleScroll = () => {
+  const handleScroll = useCallback(() => {
     if (textareaRef.current && lineNumbersRef.current) {
       const scrollTop = textareaRef.current.scrollTop;
       lineNumbersRef.current.scrollTop = scrollTop;
     }
-  };
+  }, []);
+
+  // Ensure scroll sync on mount and content changes
+  useEffect(() => {
+    handleScroll();
+  }, [content, handleScroll]);
 
   // Handle textarea changes
   const handleChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {

@@ -17,7 +17,7 @@ export async function GET(
   });
 
   try {
-    const foundPaste = await getPaste(pasteId, false);
+    const foundPaste = await getPaste(pasteId);
     if (foundPaste == null) {
       Logger.warn("Paste not found", {
         pasteId,

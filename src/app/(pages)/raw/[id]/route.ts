@@ -5,7 +5,7 @@ export async function GET(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const paste = await getPaste((await params).id, true);
+  const paste = await getPaste((await params).id);
 
   if (paste == null) {
     return new NextResponse("Paste not found", { status: 404 });

@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
 interface BottomSheetProps {
   isOpen: boolean;
@@ -17,15 +17,11 @@ export function BottomSheet({
   title,
   children,
 }: BottomSheetProps) {
-  const [isVisible, setIsVisible] = useState(false);
-
   useEffect(() => {
     if (isOpen) {
-      setIsVisible(true);
       // Prevent body scroll when sheet is open
       document.body.style.overflow = "hidden";
     } else {
-      setIsVisible(false);
       document.body.style.overflow = "unset";
     }
 
@@ -34,7 +30,7 @@ export function BottomSheet({
     };
   }, [isOpen]);
 
-  if (!isVisible) return null;
+  if (!isOpen) return null;
 
   return (
     <>

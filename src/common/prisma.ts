@@ -66,13 +66,9 @@ export async function createPaste(
  * Gets a paste by ID.
  *
  * @param id the ID of the paste to get.
- * @param isViewing whether this is a view request (increments views and triggers delete after read).
  * @returns the paste with the given ID.
  */
-export async function getPaste(
-  id: string,
-  isViewing = false
-): Promise<PasteWithContent | null> {
+export async function getPaste(id: string): Promise<PasteWithContent | null> {
   const before = performance.now();
   const pasteId = id.split(".")[0];
   const ext = id.split(".")[1]?.toLowerCase() ?? "txt";
@@ -88,21 +84,6 @@ export async function getPaste(
     return null;
   }
 
-  if (isViewing) {
-    // Use update with increment to both update and return data in one call
-    await getPrismaClient().paste.update({
-      where: {
-        id: pasteId,
-        expired: false,
-      },
-      data: {
-        views: {
-          increment: 1,
-        },
-      },
-    });
-  }
-
   const language = await getLanguageName(ext);
   const content =
     (await S3Service.getFile(`${pasteId}.txt`))?.toString("utf-8") ?? "";
@@ -113,7 +94,6 @@ export async function getPaste(
     ext: ext,
     language: language,
     expiresAt: paste.expiresAt?.toISOString(),
-    isViewing,
   });
   return {
     ...paste,

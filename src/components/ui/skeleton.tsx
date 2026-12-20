@@ -30,7 +30,7 @@ function CodeSkeleton() {
           <div key={i} className="h-[18px] flex items-center px-0">
             <Skeleton
               className="h-3 flex-1"
-              style={{ width: `${Math.random() * 60 + 20}%` }}
+              style={{ width: `${50 + ((i * 17 + 7) % 40)}%` }}
             />
           </div>
         ))}

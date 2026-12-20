@@ -1,9 +1,5 @@
 import { downloadFile } from "@/common/utils/browser.util";
-import {
-  formatBytes,
-  formatNumber,
-  pluralize,
-} from "@/common/utils/string.util";
+import { formatBytes } from "@/common/utils/string.util";
 import { PasteCreatedTime } from "@/components/paste/created-time";
 import { MobilePasteDetails } from "@/components/paste/mobile-paste-details";
 import { PasteExpiryTime } from "@/components/paste/paste-expiry-time";
@@ -28,11 +24,6 @@ const pasteDetails: PasteDetails[] = [
   {
     type: "paste",
     render: (paste?: PasteWithContent) => paste && formatBytes(paste.size),
-  },
-  {
-    type: "paste",
-    render: (paste?: PasteWithContent) =>
-      paste && `${formatNumber(paste.views)} ${pluralize(paste.views, "View")}`,
   },
   {
     type: "paste",

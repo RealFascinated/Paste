@@ -1,4 +1,4 @@
-FROM oven/bun:1.3.13-alpine as base
+FROM oven/bun:1.5.0-alpine as base
 
 WORKDIR /app
 
@@ -26,6 +26,9 @@ ENV NEXT_TELEMETRY_DISABLED=1
 # Build the app
 RUN bun run build
 
+# Compile the server to machine code ahead of time (AoT)
+RUN bun compile --aot-allow-code-from-disk --outfile=./server src/server.ts
+
 # Production image, copy all the files and run next
 FROM base AS production
 WORKDIR /app
@@ -37,6 +40,7 @@ RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 nextjs
 
 # Copy nextjs files
+COPY --from=builder /app/server ./server
 COPY --from=builder /app/public ./public
 COPY --from=builder /app/.next ./.next
 COPY --from=builder /app/node_modules ./node_modules
@@ -58,4 +62,4 @@ ENV PORT=3000
 # set hostname to localhost
 ENV HOSTNAME="0.0.0.0"
 
-CMD ["bun", "src/server.ts"]
+CMD ["./server"]

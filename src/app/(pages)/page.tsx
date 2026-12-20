@@ -26,12 +26,13 @@ function Page() {
   const duplicate = searchParams.get("duplicate");
   const [content, setContent] = useState<string>("");
   const [isLoading, setIsLoading] = useState<boolean>(false);
-  const [isLoadingDuplicate, setIsLoadingDuplicate] = useState<boolean>(false);
+  const [isLoadingDuplicate, setIsLoadingDuplicate] = useState<boolean>(
+    () => Boolean(duplicate)
+  );
   const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
     if (duplicate && content == "") {
-      setIsLoadingDuplicate(true);
       getPaste(duplicate)
         .then((paste) => {
           const newPage = "/";
